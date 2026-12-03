@@ -1,0 +1,109 @@
+:root {
+  --bg: #0e1330;
+  --text: #eef1ff;
+  --muted: #a9b0d6;
+  --glass: rgba(255, 255, 255, 0.09);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --accent: #7cf5d4;
+  --danger: #ff8fa3;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+h1, h2, h3 { font-family: "Space Grotesk", sans-serif; margin: 0; }
+
+/* Colourful blobs sit behind the glass so the blur has something to blur */
+.blob { position: fixed; border-radius: 50%; filter: blur(70px); opacity: 0.75; z-index: 0; pointer-events: none; }
+.b1 { width: 420px; height: 420px; background: #5b3df5; top: -120px; left: -80px; }
+.b2 { width: 360px; height: 360px; background: #12c2a4; bottom: -100px; right: 8%; }
+.b3 { width: 280px; height: 280px; background: #ff5fa2; top: 38%; right: -80px; }
+
+.layout {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 280px 1fr; gap: 24px;
+  max-width: 1180px; margin: 0 auto; padding: 32px 20px 60px;
+}
+
+/* The glassmorphism recipe */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.muted { color: var(--muted); }
+header { margin-bottom: 22px; }
+header h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.02em; }
+
+.history { padding: 20px; align-self: start; position: sticky; top: 20px; }
+.history h2 { font-size: 1.1rem; margin-bottom: 12px; }
+.history ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.history li {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.06); border-radius: 12px; padding: 4px 4px 4px 12px;
+}
+.history li button.open { flex: 1; min-width: 0; text-align: left; background: none; border: 0; color: var(--text); padding: 8px 0; cursor: pointer; font: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.history li small { display: block; color: var(--muted); }
+.history li button.del { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1.1rem; padding: 6px 10px; border-radius: 8px; }
+.history li button.del:hover { color: var(--danger); }
+
+.form { padding: 22px; display: grid; gap: 16px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label { display: grid; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+input {
+  width: 100%; padding: 12px 14px; border-radius: 12px;
+  background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border);
+  color: var(--text); font: inherit;
+}
+input::placeholder { color: rgba(255,255,255,0.4); }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+#submitBtn {
+  justify-self: start; padding: 12px 26px; border: 0; border-radius: 12px; cursor: pointer;
+  font: 700 1rem "Space Grotesk", sans-serif; color: #08122b;
+  background: linear-gradient(135deg, var(--accent), #b7a9ff);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+#submitBtn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(124, 245, 212, 0.35); }
+#submitBtn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+.status { min-height: 28px; margin: 16px 4px; color: var(--muted); }
+.status.error { color: var(--danger); }
+.spinner { display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; border: 2px solid rgba(255,255,255,0.3); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.card { padding: 22px; margin-bottom: 18px; }
+.card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+.card ul { margin: 0; padding-left: 20px; }
+.card li { margin-bottom: 6px; }
+.report-title { font-size: 1.6rem; margin-bottom: 14px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid2 .card { margin-bottom: 0; }
+.grid2 { margin-bottom: 18px; }
+h3.s { color: var(--accent); } h3.w { color: #ffd479; }
+h3.o { color: #8fd3ff; } h3.t { color: var(--danger); }
+.comp { padding: 12px 0; border-top: 1px solid var(--glass-border); }
+.comp:first-of-type { border-top: 0; padding-top: 0; }
+.comp b { font-family: "Space Grotesk", sans-serif; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .history { position: static; }
+  .row, .grid2 { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+  #submitBtn { transition: none; }
+}
+/* Fallback if backdrop-filter is unsupported */
+@supports not (backdrop-filter: blur(1px)) { .glass { background: rgba(30, 36, 80, 0.85); } }

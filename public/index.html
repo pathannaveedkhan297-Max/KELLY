@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Market Research AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <main class="layout">
+    <aside class="glass history">
+      <h2>Saved reports</h2>
+      <ul id="historyList"></ul>
+      <p id="historyEmpty" class="muted">No reports yet. Your research will be saved here.</p>
+    </aside>
+
+    <section class="content">
+      <header>
+        <h1>Market Research AI</h1>
+        <p class="muted">Describe a product or market. Get trends, competitors, SWOT and next steps.</p>
+      </header>
+
+      <form id="researchForm" class="glass form">
+        <label>What do you want to research?
+          <input id="topic" required maxlength="200" placeholder="e.g. Electric scooters for college students" />
+        </label>
+        <div class="row">
+          <label>Industry
+            <input id="industry" maxlength="80" placeholder="e.g. Mobility" />
+          </label>
+          <label>Region
+            <input id="region" maxlength="80" placeholder="e.g. India" />
+          </label>
+        </div>
+        <button id="submitBtn" type="submit">Run research</button>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="report"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
